@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>피동사 mashq testi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, encouraging tutor — like a teacher's flashcard deck
+   IDEA: a stack of study cards with Korean on top, Uzbek underneath
+   PICTURE: the active question card itself, large, with suffix chips
+   COLOUR and TYPE: cream ground, one accent (#7B4FD6), Noto Sans KR
+   LAYOUT: one centred column, progress strip on top, card, then feedback */
+:root{color-scheme:light dark;--bg:light-dark(#FFF8F1,#17121f);--card:light-dark(#ffffff,#221b2e);--ink:light-dark(#2B2235,#F3EEF8);--mut:light-dark(#6B5F78,#B3A8C2);--line:light-dark(#EDE4DA,#352b44);--acc:#7B4FD6;--accl:light-dark(#ECE3FF,#3a2d52);--ok:#1f9d63;--okl:light-dark(#dcf5e8,#173a2a);--no:#d33b4f;--nol:light-dark(#ffe1e5,#45202a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip}
+.top{background:var(--acc);color:#fff;padding:22px max(5vw,16px) 26px}
+.top .in,.wrap{max-width:720px;margin:0 auto}
+.top h1{margin:0;font-size:clamp(28px,5vw,40px);line-height:1.1;font-weight:900}
+.top p{margin:6px 0 0;opacity:.9}
+.wrap{padding:22px max(4vw,16px) 40px}
+.bar{height:10px;background:var(--line);border-radius:10px;overflow:hidden;margin:4px 0 8px}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .35s}
+.meta{display:flex;justify-content:space-between;color:var(--mut);font-size:14px;margin-bottom:14px;flex-wrap:wrap;gap:6px}
+.card{background:var(--card);border-radius:24px;padding:clamp(20px,4vw,34px);box-shadow:0 10px 30px -18px rgba(60,30,90,.35);border:1px solid var(--line)}
+.kind{display:inline-block;background:var(--accl);color:var(--acc);font-weight:700;font-size:13px;padding:5px 12px;border-radius:20px;margin-bottom:12px}
+:root[data-theme=dark] .kind{color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .kind{color:#fff}}
+.q{font-size:17px;color:var(--mut);margin:0 0 6px}
+.ko{font-size:clamp(24px,4.6vw,32px);font-weight:700;line-height:1.35;margin:0 0 6px;word-break:keep-all}
+.ko .blank{display:inline-block;min-width:90px;border-bottom:3px solid var(--acc);color:var(--acc);text-align:center}
+.uz{color:var(--mut);margin:0 0 20px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:520px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{font:inherit;font-size:19px;font-weight:500;text-align:left;min-height:56px;padding:12px 16px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:flex;gap:12px;align-items:center;transition:transform .12s,border-color .12s}
+.opt:hover:not(:disabled){border-color:var(--acc);transform:translateY(-1px)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--accl);color:var(--acc);display:grid;place-items:center;font-size:14px}
+.opt.ok{border-color:var(--ok);background:var(--okl)}.opt.ok b{background:var(--ok);color:#fff}
+.opt.no{border-color:var(--no);background:var(--nol)}.opt.no b{background:var(--no);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:18px;padding:16px 18px;border-radius:16px;display:none}
+.fb.show{display:block}.fb.ok{background:var(--okl)}.fb.no{background:var(--nol)}
+.fb strong{display:block;font-size:18px;margin-bottom:4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{font:inherit;font-weight:700;font-size:17px;min-height:50px;padding:10px 22px;border-radius:14px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.start h2{font-size:clamp(26px,4vw,34px);line-height:1.15;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.chips span{background:var(--accl);color:var(--acc);font-weight:900;font-size:22px;padding:6px 16px;border-radius:14px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chips span,:root:not([data-theme=light]) .opt b{color:#fff}}
+:root[data-theme=dark] .chips span,:root[data-theme=dark] .opt b{color:#fff}
+.big{font-size:clamp(56px,12vw,88px);font-weight:900;color:var(--acc);line-height:1}
+.rev{margin-top:18px;display:grid;gap:10px}
+.rev>div{border-left:6px solid var(--no);background:var(--nol);padding:10px 14px;border-radius:10px}
+.rev .k{font-weight:700}.rev .s{color:var(--mut);font-size:14px}
+.foot{text-align:center;color:var(--mut);margin-top:26px;font-weight:700}
+.hint{color:var(--mut);font-size:13px;margin-top:10px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header class="top"><div class="in"><h1>피동사 · 이/히/리/기</h1><p>Majhul nisbat bo'yicha mashq testi</p></div></header>
+<main class="wrap" id="app"></main>
+<p class="foot"><a href="index.html" style="color:inherit">← Barcha testlar</a><br>@with_Iroda</p>
+<script>
+{
+const DATA = [{"k": "Bo'sh joyni to'ldiring", "q": "Majhul shaklni tanlang:", "s": "도둑이 경찰에게 ___.", "u": "O'g'ri politsiya tomonidan qo'lga olindi.", "o": ["잡혔어요", "잡았어요", "잡렸어요", "잡겼어요"], "e": "잡다 + 히 → 잡히다. ㅂ bilan tugagan o'zak ko'pincha 히 oladi."}, {"k": "Bo'sh joyni to'ldiring", "q": "Majhul shaklni tanlang:", "s": "창문으로 바다가 ___.", "u": "Derazadan dengiz ko'rinyapti.", "o": ["보여요", "봐요", "보혀요", "보겨요"], "e": "보다 + 이 → 보이다 (ko'rinmoq). Unli bilan tugagan o'zak → 이."}, {"k": "Bo'sh joyni to'ldiring", "q": "Majhul shaklni tanlang:", "s": "바람에 문이 ___.", "u": "Shamoldan eshik yopilib qoldi.", "o": ["닫혔어요", "닫았어요", "닫렸어요", "닫겼어요"], "e": "닫다 + 히 → 닫히다. Sabab narsa/tabiat bo'lsa → 에 (바람에)."}, {"k": "Bo'sh joyni to'ldiring", "q": "Majhul shaklni tanlang:", "s": "이 옷이 요즘 잘 ___.", "u": "Bu kiyim hozir yaxshi sotilyapti.", "o": ["팔려요", "팔아요", "팔혀요", "팔겨요"], "e": "팔다 + 리 → 팔리다. ㄹ bilan tugagan o'zak → 리."}, {"k": "Bo'sh joyni to'ldiring", "q": "Majhul shaklni tanlang:", "s": "옆방에서 음악 소리가 ___.", "u": "Qo'shni xonadan musiqa ovozi eshitilyapti.", "o": ["들려요", "들어요", "듣혀요", "듣겨요"], "e": "듣다 (ㄷ-noto'g'ri) → 들 + 리 → 들리다."}, {"k": "Bo'sh joyni to'ldiring", "q": "Majhul shaklni tanlang:", "s": "통화 중에 전화가 ___.", "u": "Gaplashayotganda telefon uzilib qoldi.", "o": ["끊겼어요", "끊었어요", "끊혔어요", "끊렸어요"], "e": "끊다 + 기 → 끊기다 (uzilmoq)."}, {"k": "Bo'sh joyni to'ldiring", "q": "Majhul shaklni tanlang:", "s": "쥐가 고양이에게 ___.", "u": "Sichqonni mushuk quvlayapti (sichqon quvilyapti).", "o": ["쫓겨요", "쫓아요", "쫓혀요", "쫓려요"], "e": "쫓다 + 기 → 쫓기다. ㅊ bilan tugagan o'zak ko'pincha 기 oladi."}, {"k": "Bo'sh joyni to'ldiring", "q": "Majhul shaklni tanlang:", "s": "출근 시간에는 길이 많이 ___.", "u": "Ishga boriladigan vaqtda yo'l juda tirband bo'ladi.", "o": ["막혀요", "막아요", "막여요", "막겨요"], "e": "막다 + 히 → 막히다 (tiqilmoq, to'silmoq)."}, {"k": "Bo'sh joyni to'ldiring", "q": "Majhul shaklni tanlang:", "s": "어젯밤에 모기에게 ___.", "u": "Kecha kechasi meni chivin chaqdi.", "o": ["물렸어요", "물었어요", "물혔어요", "물겼어요"], "e": "물다 + 리 → 물리다 (tishlanmoq, chaqilmoq)."}, {"k": "Bo'sh joyni to'ldiring", "q": "Majhul shaklni tanlang:", "s": "칠판에 이름이 ___ 있어요.", "u": "Doskada ism yozilgan.", "o": ["쓰여", "써", "쓰혀", "쓰려"], "e": "쓰다 + 이 → 쓰이다. -아/어 있다 holatni bildiradi: 쓰여 있다."}, {"k": "Bo'sh joyni to'ldiring", "q": "Majhul shaklni tanlang:", "s": "아기가 엄마 품에 ___.", "u": "Chaqaloq onasining bag'riga olindi.", "o": ["안겼어요", "안았어요", "안혔어요", "안렸어요"], "e": "안다 + 기 → 안기다. ㄴ bilan tugagan o'zak → 기."}, {"k": "Bo'sh joyni to'ldiring", "q": "Majhul shaklni tanlang:", "s": "밤새 눈이 많이 ___.", "u": "Tun bo'yi ko'p qor to'planib qoldi.", "o": ["쌓였어요", "쌓았어요", "쌓혔어요", "쌓겼어요"], "e": "쌓다 + 이 → 쌓이다. ㅎ bilan tugagan o'zak → 이."}, {"k": "Bo'sh joyni to'ldiring", "q": "Majhul shaklni tanlang:", "s": "벽에 그림이 ___ 있어요.", "u": "Devorga rasm osilgan.", "o": ["걸려", "걸어", "걸혀", "걸겨"], "e": "걸다 + 리 → 걸리다 (osilmoq)."}, {"k": "Bo'sh joyni to'ldiring", "q": "Majhul shaklni tanlang:", "s": "지하철에서 발을 ___.", "u": "Metroda oyog'imni bosib olishdi.", "o": ["밟혔어요", "밟았어요", "밟렸어요", "밟겼어요"], "e": "밟다 + 히 → 밟히다 (bosilmoq)."}, {"k": "Bo'sh joyni to'ldiring", "q": "Majhul shaklni tanlang:", "s": "계획이 갑자기 ___.", "u": "Reja to'satdan o'zgarib qoldi.", "o": ["바뀌었어요", "바꿨어요", "바꾸혔어요", "바꾸렸어요"], "e": "바꾸다 + 이 → 바뀌다 (almashmoq, o'zgarmoq)."}, {"k": "Qaysi qo'shimcha?", "q": "Majhul nisbat shakli qaysi?", "s": "열다 → ___", "u": "ochmoq → ochilmoq", "o": ["열리다", "열이다", "열히다", "열기다"], "e": "ㄹ bilan tugagan o'zak → 리: 열리다."}, {"k": "Qaysi qo'shimcha?", "q": "Majhul nisbat shakli qaysi?", "s": "먹다 → ___", "u": "yemoq → yeyilmoq", "o": ["먹히다", "먹리다", "먹기다", "먹우다"], "e": "ㄱ bilan tugagan o'zak → 히: 먹히다. (먹이다 esa orttirma — yedirmoq!)"}, {"k": "Qaysi qo'shimcha?", "q": "Majhul nisbat shakli qaysi?", "s": "안다 → ___", "u": "quchoqlamoq → quchoqlanmoq", "o": ["안기다", "안히다", "안리다", "안이다"], "e": "ㄴ bilan tugagan o'zak → 기: 안기다."}, {"k": "Qaysi qo'shimcha?", "q": "Majhul nisbat shakli qaysi?", "s": "놓다 → ___", "u": "qo'ymoq → qo'yilmoq", "o": ["놓이다", "놓히다", "놓리다", "놓기다"], "e": "ㅎ bilan tugagan o'zak → 이: 놓이다."}, {"k": "Qaysi qo'shimcha?", "q": "Majhul nisbat shakli qaysi?", "s": "풀다 → ___", "u": "yechmoq → yechilmoq", "o": ["풀리다", "풀이다", "풀히다", "풀기다"], "e": "ㄹ → 리: 풀리다. 문제가 풀렸어요 — masala yechildi."}, {"k": "Ma'nosi", "q": "\"팔리다\" so'zining ma'nosi:", "s": "팔리다", "u": "", "o": ["sotilmoq", "sotmoq", "sotib olmoq", "sotdirmoq"], "e": "팔다 — sotmoq, 팔리다 — sotilmoq."}, {"k": "Ma'nosi", "q": "\"들리다\" so'zining ma'nosi:", "s": "들리다", "u": "", "o": ["eshitilmoq", "eshitmoq", "eshittirmoq", "tinglamoq"], "e": "듣다 — eshitmoq, 들리다 — eshitilmoq."}, {"k": "Ma'nosi", "q": "\"끊기다\" so'zining ma'nosi:", "s": "끊기다", "u": "", "o": ["uzilmoq", "uzmoq", "ulamoq", "chaqirmoq"], "e": "끊다 — uzmoq, 끊기다 — uzilmoq (전화가 끊겼어요)."}, {"k": "Gap tuzilishi", "q": "Qaysi gap to'g'ri tuzilgan?", "s": "", "u": "Sichqon mushuk tomonidan tutildi.", "o": ["쥐가 고양이에게 잡혔어요.", "쥐를 고양이에게 잡혔어요.", "쥐가 고양이가 잡혔어요.", "쥐가 고양이를 잡혔어요."], "e": "Majhul gapda: ega → 이/가, ish bajaruvchi (odam/hayvon) → 에게/한테."}, {"k": "Diqqat", "q": "하다 fe'llarida majhul shakl qanday bo'ladi?", "s": "사용하다 → ___", "u": "ishlatmoq → ishlatilmoq", "o": ["사용되다", "사용히다", "사용리다", "사용하이다"], "e": "하다 fe'llari 이/히/리/기 olmaydi: 하다 → 되다."}];
+const KEY = 'pidong-best';
+const app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let best = null; try { best = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+let set = [], idx = 0, score = 0, wrong = [], answered = false, cur = null;
+
+function start(list) {
+  set = shuffle(list).map(q => ({ ...q, opts: shuffle(q.o.map((t, i) => ({ t, ok: i === 0 }))) }));
+  idx = 0; score = 0; wrong = []; show();
+}
+function home() {
+  app.innerHTML = `<section class="card start">
+    <h2>Majhul nisbatni qanchalik bilasiz?</h2>
+    <p class="uz" style="margin:0">Har bir savolda to'g'ri shaklni tanlang. Javobdan keyin qisqa izoh chiqadi.</p>
+    <div class="chips"><span>이</span><span>히</span><span>리</span><span>기</span></div>
+    <p class="hint">Jami ${DATA.length} ta savol. ${best ? 'Eng yaxshi natijangiz: ' + best.s + ' / ' + best.n : 'Birinchi urinishingiz — omad!'}</p>
+    <div class="row"><button class="btn" id="b10">Tezkor test · 10 ta</button><button class="btn ghost" id="ball">Hammasi · ${DATA.length} ta</button></div>
+    <p class="hint">Klaviatura: 1–4 javob tanlash, Enter — keyingi savol.</p></section>`;
+  document.getElementById('b10').onclick = () => start(shuffle(DATA).slice(0, 10));
+  document.getElementById('ball').onclick = () => start(DATA);
+}
+function show() {
+  answered = false; cur = set[idx];
+  const ko = cur.s ? cur.s.replace('___', '<span class="blank">?</span>') : '';
+  app.innerHTML = `<div class="meta"><span>Savol ${idx + 1} / ${set.length}</span><span>To'g'ri: ${score}</span></div>
+    <div class="bar"><i style="width:${idx / set.length * 100}%"></i></div>
+    <section class="card"><span class="kind">${esc(cur.k)}</span>
+    <p class="q">${esc(cur.q)}</p>
+    ${cur.s ? `<p class="ko">${ko}</p>` : ''}
+    ${cur.u ? `<p class="uz">${esc(cur.u)}</p>` : '<div style="height:14px"></div>'}
+    <div class="opts">${cur.opts.map((o, i) => `<button class="opt" data-i="${i}"><b>${i + 1}</b><span>${esc(o.t)}</span></button>`).join('')}</div>
+    <div class="fb" id="fb"></div>
+    <div class="row" id="nx" style="display:none"><button class="btn" id="next">${idx + 1 < set.length ? 'Keyingi savol →' : 'Natijani ko\'rish'}</button></div></section>`;
+  app.querySelectorAll('.opt').forEach(b => b.onclick = () => pick(+b.dataset.i));
+  document.getElementById('next').onclick = next;
+}
+function pick(i) {
+  if (answered || !cur.opts[i]) return; answered = true;
+  const btns = app.querySelectorAll('.opt'), right = cur.opts[i].ok;
+  btns.forEach((b, j) => { b.disabled = true; if (cur.opts[j].ok) b.classList.add('ok'); else if (j === i) b.classList.add('no'); });
+  if (right) score++; else wrong.push({ ...cur, mine: cur.opts[i].t });
+  const fb = document.getElementById('fb');
+  fb.className = 'fb show ' + (right ? 'ok' : 'no');
+  fb.innerHTML = `<strong>${right ? 'To\'g\'ri! 🎉' : 'Xato. To\'g\'ri javob: ' + esc(cur.o[0])}</strong>${esc(cur.e)}`;
+  document.getElementById('nx').style.display = 'flex';
+  document.querySelector('.meta span:last-child').textContent = "To'g'ri: " + score;
+  document.getElementById('next').focus();
+}
+function next() { idx++; idx < set.length ? show() : finish(); }
+function finish() {
+  const pct = Math.round(score / set.length * 100);
+  if (set.length >= 10 && (!best || score / set.length > best.s / best.n)) { best = { s: score, n: set.length }; try { localStorage.setItem(KEY, JSON.stringify(best)); } catch (e) {} }
+  const msg = pct === 100 ? 'Mukammal! Siz bu mavzuni to\'liq o\'zlashtirdingiz 👏' : pct >= 80 ? 'Juda yaxshi! Ozgina xatolarni takrorlang.' : pct >= 50 ? 'Yomon emas! Slaydlarni yana bir ko\'rib chiqing.' : 'Hech qisi yo\'q — qoidani qayta o\'qib, yana urinib ko\'ring 💪';
+  app.innerHTML = `<div class="bar"><i style="width:100%"></i></div><section class="card start">
+    <p class="q">Natijangiz</p><div class="big">${score} / ${set.length}</div>
+    <p style="font-size:18px;margin:10px 0 0"><b>${pct}%</b> — ${msg}</p>
+    <div class="row">${wrong.length ? '<button class="btn" id="rw">Xatolarni qayta ishlash</button>' : ''}<button class="btn ghost" id="again">Yangi test</button></div>
+    ${wrong.length ? `<h3 style="margin:24px 0 0">Xatolar tahlili</h3><div class="rev">${wrong.map(w => `<div><div class="k">${esc(w.s ? w.s.replace('___', w.o[0]) : w.q + ' → ' + w.o[0])}</div><div class="s">Sizning javobingiz: ${esc(w.mine)} · ${esc(w.e)}</div></div>`).join('')}</div>` : ''}
+  </section>`;
+  const rw = document.getElementById('rw'); if (rw) { const ws = wrong.map(({ mine, opts, ...q }) => q); rw.onclick = () => start(ws); }
+  document.getElementById('again').onclick = home;
+}
+document.addEventListener('keydown', e => {
+  if (!cur || !document.querySelector('.opt')) return;
+  if (/^[1-4]$/.test(e.key)) pick(+e.key - 1);
+  else if (e.key === 'Enter' && answered) { e.preventDefault(); next(); }
+});
+home();
+}
+</script></body></html>
